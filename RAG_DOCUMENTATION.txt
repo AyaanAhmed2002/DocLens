@@ -1,0 +1,428 @@
+================================================================================
+                    DOCLENS: SYSTEM ARCHITECTURE & RAG DOCUMENTATION
+================================================================================
+
+PROJECT NAME: DocLens - Multimodal Document and Report Analyst
+REPOSITORY: DocLens / Multimodal RAG
+TARGET ROLE: AI / Data Engineer (Resume & Portfolio Project)
+DATE: November 2026
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & SYSTEM OVERVIEW
+--------------------------------------------------------------------------------
+DocLens is an enterprise-grade, portfolio-ready Multimodal Retrieval-Augmented
+Generation (RAG) and document analytics platform. It bridges the gap between
+unstructured text retrieval (traditional vector search) and structured data
+analytics (SQL over extracted tables and records).
+
+In traditional RAG systems, documents are chunked and embedded into a vector
+database. When users ask questions like "What was the total revenue across all Q3
+invoices?", standard vector search often fails because:
+  1. It struggles with exact arithmetic (summing, averaging, aggregations).
+  2. Tables are flattened into text tokens, destroying row-column relationships.
+  3. LLMs hallucinate numbers without strict schema enforcement.
+
+DocLens solves this using a "Hybrid RAG Architecture":
+  - Unstructured narrative content is chunked and stored in a Vector DB (ChromaDB).
+  - Structured financial figures, tables, and invoice line items are extracted
+    via Pydantic schemas, validated with deterministic business rules, and
+    persisted into a Relational DB (SQLite, PostgreSQL-ready via SQLAlchemy).
+  - An intelligent QA Agent (LangGraph Plan-Execute-Synthesise loop) dynamically
+    selects whether to query SQL, perform Vector Search, or use a Python
+    Calculator, returning verifiable citations (file, page, query/snippet) for
+    every answer.
+
+
+--------------------------------------------------------------------------------
+2. END-TO-END ARCHITECTURE DIAGRAM
+--------------------------------------------------------------------------------
+
+[User Interface - Streamlit UI (:8501)]
+     |
+     |  HTTP REST Calls (Upload PDF, Ask Question, View Status)
+     v
+[Backend API - FastAPI (:8000)]
+     |
+     +---> INGESTION PIPELINE (doclens/ingestion/)
+     |        |
+     |        +--> Classifier (checks text density: digital vs. scanned)
+     |        +--> Digital Path: PyMuPDF (text) + pdfplumber (tables)
+     |        +--> Scanned Path: Tesseract OCR (300 DPI, confidence score)
+     |        +--> Vision Fallback: Vision LLM (for low OCR confidence & charts)
+     |        +--> Chunker: 800-char chunks, 150-char overlap, boundary-aware
+     |
+     +---> STRUCTURED EXTRACTION & VALIDATION (doclens/extraction/)
+     |        |
+     |        +--> LLM Extraction with Pydantic Schemas (Invoices, Reports)
+     |        +--> Deterministic Validator:
+     |                - Line Item math: qty * unit_price == amount
+     |                - Subtotal check: sum(line items) == subtotal
+     |                - Grand Total check: subtotal + tax == total_amount
+     |                - Missing field detection & negative value warnings
+     |
+     +---> DUAL-TIER STORAGE LAYER
+     |        |
+     |        +--> Relational DB (SQLite via SQLAlchemy):
+     |        |       - documents, pages, extracted_tables, invoices,
+     |        |         invoice_line_items, report_metrics, validation_flags,
+     |        |         tool_call_logs
+     |        |
+     |        +--> Vector DB (ChromaDB):
+     |                - Semantic chunks embedded with sentence-transformers
+     |                  (`all-MiniLM-L6-v2`, 384-dim, cosine distance)
+     |
+     +---> QA AGENT & GUARDRAILS (doclens/agent/)
+              |
+              +--> Agent Planner (LangGraph State Machine)
+              +--> Tool 1: Read-Only SQL Tool with 5-Layer Guardrails
+              +--> Tool 2: ChromaDB Vector Search Tool
+              +--> Tool 3: Safe Python Math Calculator (AST-whitelisted)
+              +--> Synthesiser: Generates cited answers with provenance
+
+
+--------------------------------------------------------------------------------
+3. DETAILED COMPONENT BREAKDOWN
+--------------------------------------------------------------------------------
+
+### COMPONENT 1: INGESTION PIPELINE (doclens/ingestion/)
+
+1. Page Classifier (`classifier.py`):
+   - Problem: PDFs come in two main flavors: digital (born-digital with embedded
+     font vectors) and scanned (rasterized images of paper).
+   - Solution: Uses PyMuPDF (`fitz`) to read embedded text characters. If a page
+     has >= 50 characters, it is classified as DIGITAL. If it has less, or
+     contains large page-spanning image bitmaps, it is classified as SCANNED.
+
+2. Digital Text Extractor (`text_extractor.py`):
+   - Uses PyMuPDF (C-based `mupdf` engine, exceptionally fast).
+   - Extracts text in natural reading order while sanitizing excessive whitespace
+     and preserving paragraph breaks. Tracks provenance: page number and source file.
+
+3. Table Extractor (`table_extractor.py`):
+   - Uses `pdfplumber` to detect horizontal and vertical table ruling lines.
+   - Converts raw grid cells into structured dictionaries: `{column_header: cell_value}`.
+   - Automatically pads jagged rows and assigns synthetic headers (`column_0`, etc.)
+     if table headers are missing.
+
+4. OCR Engine (`ocr_engine.py`):
+   - Uses Google Tesseract OCR via `pytesseract`.
+   - Renders PDF pages to high-resolution 300 DPI PIL images via PyMuPDF matrix zoom.
+   - Extracts word-level confidence metrics (`image_to_data`). Calculates the
+     mean confidence score across the page.
+
+5. Vision Analyzer & Fallback (`vision_analyzer.py`):
+   - For pages with charts/figures, or when Tesseract OCR confidence drops below
+     60%, the page image (rendered at 200-300 DPI) is sent to a multimodal vision LLM.
+   - Structured prompting extracts:
+       DESCRIPTION: Qualitative overview of the chart/diagram.
+       DATA_POINTS: Exact numeric values visible on axes/bars.
+       CHART_TYPE: Bar chart, line chart, pie chart, etc.
+
+6. Text Chunker (`chunker.py`):
+   - Splits extracted narrative into 800-character windows with 150-character overlap.
+   - Uses semantic boundary prioritization: Paragraph break (`\n\n`) -> Sentence
+     period (`. `) -> Word space (` `) -> Hard slice.
+   - Every chunk retains metadata: `{page_number, source_file, chunk_index, source_type}`.
+
+
+### COMPONENT 2: STRUCTURED EXTRACTION & VALIDATION (doclens/extraction/)
+
+1. Pydantic Schemas (`schemas.py`):
+   - `InvoiceData`: vendor_name, invoice_number, invoice_date, due_date, currency,
+     subtotal, tax_amount, total_amount, line_items: list[InvoiceLineItem].
+   - `InvoiceLineItem`: line_number, description, quantity, unit_price, amount.
+   - `ReportMetric`: metric_name, metric_value, unit, period, source_context.
+
+2. LLM Extraction (`extractor.py`):
+   - First classifies document type ("invoice" vs. "report").
+   - Employs structured output / schema validation. The JSON Schema generated by
+     Pydantic (`schema.model_json_schema()`) is supplied to the LLM.
+   - Built-in retry loop (up to 2 retries) feeds JSON parse errors back into the
+     prompt if the LLM output fails schema validation.
+
+3. Deterministic Validation Engine (`validator.py`):
+   - Machine learning is non-deterministic, but accounting is deterministic.
+   - Checks performed:
+       (a) For each line item: abs(quantity * unit_price - amount) <= 0.01
+       (b) Line items sum: abs(sum(amounts) - subtotal) <= 0.01
+       (c) Grand total check: abs(subtotal + tax_amount - total_amount) <= 0.01
+       (d) Sanity checks: Non-empty vendor name, no negative line amounts.
+   - If an error is detected, DocLens DOES NOT crash. It flags the record with
+     a `ValidationFlag` stored in the database, allowing the user to review
+     issues in an audit dashboard.
+
+
+### COMPONENT 3: STORAGE LAYER (doclens/db/ & doclens/vectorstore/)
+
+1. Relational Database (`doclens/db/`):
+   - Uses SQLAlchemy 2.0 ORM Declarative Models.
+   - Defaults to SQLite (`doclens.db`) for zero-configuration local execution,
+     with Write-Ahead Logging (WAL) and foreign keys enabled.
+   - PostgreSQL switch: Change `DATABASE_URL=sqlite:///./doclens.db` to
+     `DATABASE_URL=postgresql://user:pass@localhost:5432/doclens` with zero code changes.
+   - Tables:
+       - `documents`: File metadata, hash (SHA-256 deduplication), status, total pages.
+       - `pages`: Page number, digital vs. scanned classification, OCR confidence.
+       - `extracted_tables`: Raw and JSON table rows.
+       - `invoices`: Vendor name, invoice number, dates, totals, raw LLM payload.
+       - `invoice_line_items`: 1-to-many relationship with invoices.
+       - `report_metrics`: Key business indicators (KPIs), values, units, periods.
+       - `validation_flags`: Audit log of data mismatches.
+       - `tool_call_logs`: Full observability trace of agent actions.
+
+2. Vector Store (`doclens/vectorstore/`):
+   - Uses ChromaDB with local persistent storage (`./chroma_data/`).
+   - Embedding Model: Hugging Face `sentence-transformers/all-MiniLM-L6-v2`.
+       * 22 Million parameters, 384-dimensional vector output.
+       * Runs completely locally on CPU (no API tokens or cloud cost).
+       * Cosine distance index for semantic similarity search.
+
+
+### COMPONENT 4: QA AGENT & GUARDRAILS (doclens/agent/)
+
+1. LangGraph Agent Loop (`graph.py` & `state.py`):
+   - Built as an explicit Plan-Execute-Synthesise state machine.
+   - Node 1 (PLAN): Analyzes user intent, checks DB schema, chooses the tool.
+   - Node 2 (TOOL EXECUTE): Runs SQL, Vector Search, or Calculator.
+   - Node 3 (RETRY / REFLECT): If SQL fails, loops back with error feedback.
+   - Node 4 (SYNTHESISE): Synthesizes tool output into clean prose with citations.
+   - Guard: If data cannot be found, strictly answers: "I could not find this in the documents."
+
+2. SQL Guardrails System (`guardrails.py`):
+   - Protects the database against LLM-generated SQL hallucinations or prompt injections.
+   - Layer 1 (Empty Check): Rejects blank queries.
+   - Layer 2 (Semicolon Block): Prevents stacked/multi-statement injection attacks.
+   - Layer 3 (Keyword Blocklist): Hard-blocks `INSERT`, `UPDATE`, `DELETE`, `DROP`,
+     `ALTER`, `CREATE`, `TRUNCATE`, `PRAGMA`, `ATTACH`, `DETACH`, etc.
+   - Layer 4 (AST Parser via `sqlglot`): Parses the query into an Abstract Syntax Tree.
+     Ensures that the statement is strictly an instance of `sqlglot.exp.Select`.
+   - Layer 5 (LIMIT Injection): Automatically wraps the AST in a `LIMIT 100` clause.
+   - Layer 6 (Execution Timeout): Runs the query inside a daemon worker thread with
+     a strict 5-second hard timeout to prevent `SELECT * FROM ... CROSS JOIN` locks.
+
+3. Safe Python Calculator (`tools/calc_tool.py`):
+   - Rather than calling dangerous `eval()` or `exec()`, parses expressions with Python's `ast`.
+   - Whitelists only mathematical binary operations (`+`, `-`, `*`, `/`, `//`, `%`, `**`).
+   - Whitelists only safe mathematical functions (`round`, `abs`, `sum`, `min`, `max`, `sqrt`).
+   - Blocks all `__import__`, class traversal, file I/O, or OS calls.
+
+4. Citation Engine (`citations.py`):
+   - Collects evidence items throughout execution.
+   - Appends a markdown `**Sources:**` block detailing exact filename, page number,
+     and the SQL query or text snippet supporting the answer.
+
+
+### COMPONENT 5: LLM PROVIDER ABSTRACTION (doclens/llm/)
+
+- Design Pattern: Strategy Pattern + Factory Pattern.
+- `BaseLLM` (`base.py`) defines the contract:
+    - `complete(prompt, system, temperature)`
+    - `complete_with_schema(prompt, schema, system)`
+    - `vision(prompt, images, system)`
+- Concrete Implementations:
+    - `OpenAIProvider`: uses `openai` client (GPT-4o, GPT-4o-mini).
+    - `AnthropicProvider`: uses `anthropic` client (Claude 3.5 Sonnet).
+    - `GeminiProvider`: uses Google Generative AI (Gemini 3.8 Flash, Gemini 2.0).
+- Provider switching:
+    Controlled entirely by the `.env` variable `LLM_PROVIDER=gemini|openai|anthropic`.
+    The entire application imports only `create_llm()` or `BaseLLM`. Zero vendor lock-in!
+
+
+### COMPONENT 6: EVALUATION SUITE (eval/)
+
+- Stored in `eval/dataset.json` (25 ground-truth benchmark questions).
+- Covers 4 categories:
+    1. Exact Lookups (Vendor names, dates) -> SQL
+    2. Quantitative Arithmetic (Totals, unit prices, tax rates) -> SQL & Calc
+    3. Qualitative Narrative (Summaries, strategy, growth rates) -> Vector Search
+    4. Out-of-Domain questions ("Mars exploration") -> Verifies "I could not find this".
+- `eval/run_eval.py`:
+    - Evaluates answer correctness via fuzzy & numerical tolerance parsing.
+    - Evaluates citation provenance (verifies correct source file & page).
+    - Measures end-to-end latency per question.
+    - Generates benchmark reports comparing configurations (e.g. Text-only vs Multimodal).
+
+
+--------------------------------------------------------------------------------
+4. COMPLETE TECH STACK TABLE
+--------------------------------------------------------------------------------
+
+| Layer             | Library / Technology         | Purpose / Why Chosen                                       |
+|-------------------|------------------------------|------------------------------------------------------------|
+| Language          | Python 3.11+                 | Modern typing, pattern matching, performance               |
+| PDF Processing    | PyMuPDF (`pymupdf`/`fitz`)    | C-speed text extraction, DPI page rendering for OCR        |
+| Table Extraction  | `pdfplumber`                 | Grid line detection heuristics, tabular bounding boxes     |
+| OCR Engine        | Google Tesseract OCR         | Free open-source OCR for scanned text                      |
+| Image Handling    | Pillow (`PIL`)               | Image processing, resizing, format conversion              |
+| LLM Framework     | LangGraph & LangChain-Core   | State-machine agent routing and tool orchestration         |
+| LLM Providers     | Google Gemini, OpenAI, Claude| Configurable multimodal model providers                    |
+| Embedding Model   | `all-MiniLM-L6-v2`           | 384-dim CPU-friendly local embeddings (zero API cost)      |
+| Vector Database   | ChromaDB (`chromadb`)        | Local persistent vector search with cosine distance        |
+| Relational DB     | SQLite (SQLAlchemy 2.0 ORM)  | Zero-config structured storage, PostgreSQL-ready           |
+| Schema Validation | Pydantic v2                  | Data validation, JSON schema generation, type safety       |
+| SQL Guardrails    | `sqlglot`                    | AST SQL parsing, read-only validation, LIMIT enforcement   |
+| Backend API       | FastAPI + Uvicorn            | Async high-performance REST API with OpenAPI docs          |
+| Frontend UI       | Streamlit                    | Rapid reactive UI with file upload & "Show My Work" log    |
+| Testing           | `pytest` + `pytest-asyncio`  | 72 automated unit & integration tests                      |
+| Containerization  | Docker & Docker Compose      | One-command reproducible local and cloud deployment        |
+| CI/CD             | GitHub Actions               | Automated linting (Ruff), testing, and Docker build checks |
+
+
+--------------------------------------------------------------------------------
+5. DIRECTORY STRUCTURE EXPLAINED
+--------------------------------------------------------------------------------
+
+doclens/
+├── app/                  # FastAPI web backend
+│   ├── main.py           # App lifespan, CORS middleware, router registration
+│   ├── dependencies.py   # DB session, LLM provider, and VectorStore singletons
+│   └── routes/
+│       ├── upload.py     # POST /upload: file receipt, hashing, pipeline dispatch
+│       ├── ask.py        # POST /ask: agent dispatch, returns answer & citations
+│       └── status.py     # GET /status/{id}, GET /documents: tracking
+│
+├── ingestion/            # Raw PDF ingestion & multimodal processing
+│   ├── pipeline.py       # Orchestrator: classifies, extracts, chunks, handles errors
+│   ├── classifier.py     # Digital vs. scanned page heuristics
+│   ├── text_extractor.py # PyMuPDF digital text extraction
+│   ├── table_extractor.py# pdfplumber table extraction
+│   ├── ocr_engine.py     # Tesseract 300 DPI OCR engine
+│   ├── vision_analyzer.py# Multimodal LLM chart understanding & OCR fallback
+│   └── chunker.py        # Text chunker with semantic boundaries & overlap
+│
+├── extraction/           # Structured field extraction
+│   ├── schemas.py        # Pydantic models: InvoiceData, ReportMetric, etc.
+│   ├── extractor.py      # LLM classification and structured JSON extraction
+│   └── validator.py      # Accounting business-rule verification
+│
+├── db/                   # Database layer
+│   ├── models.py         # SQLAlchemy ORM models (8 relational tables)
+│   ├── session.py        # Engine factory with SQLite WAL mode configuration
+│   └── repository.py     # Clean CRUD operations for pipeline & agent
+│
+├── agent/                # QA agent & guardrails
+│   ├── graph.py          # Plan-Execute-Synthesise LangGraph agent
+│   ├── state.py          # TypedDict state definition
+│   ├── guardrails.py     # 5-layer SQL security validation & timeout runner
+│   ├── citations.py      # Provenance citation builder
+│   ├── logger.py         # In-memory & DB tool-call observability tracer
+│   └── tools/
+│       ├── sql_tool.py   # Read-only SQL query execution tool
+│       ├── vector_tool.py# ChromaDB similarity search tool
+│       └── calc_tool.py  # AST-restricted safe math calculator
+│
+├── llm/                  # LLM provider abstraction layer
+│   ├── base.py           # BaseLLM abstract interface (Strategy Pattern)
+│   ├── factory.py        # Provider factory (Factory Pattern)
+│   ├── gemini_provider.py# Google Gemini implementation
+│   ├── openai_provider.py# OpenAI implementation
+│   └── anthropic_provider.py# Anthropic Claude implementation
+│
+├── vectorstore/          # Vector storage abstraction
+│   ├── store.py          # ChromaDB collection management & similarity search
+│   └── embeddings.py     # SentenceTransformer embedding function wrapper
+│
+├── ui/                   # Streamlit Frontend
+│   └── app.py            # Upload, Ask, and Document browser UI
+│
+├── eval/                 # Evaluation & Benchmarking
+│   ├── dataset.json      # 25 test questions with ground-truth answers
+│   └── run_eval.py       # Benchmark runner (accuracy, citations, latency)
+│
+├── tests/                # Automated Test Suite (72 tests)
+│   ├── conftest.py       # Fixtures, test PDF generator
+│   ├── test_ingestion.py # Phase 1 tests
+│   ├── test_schemas.py   # Pydantic serialization tests
+│   ├── test_validation.py# Accounting rule mismatch tests
+│   ├── test_database.py  # DB persistence & ORM tests
+│   └── test_sql_guardrails.py # SQL security, injection, & calc safety tests
+│
+├── data/samples/         # Sample invoices and reports for demo and testing
+├── scripts/              # Helper scripts (generate sample docs, seed DB)
+├── Dockerfile            # Container definition with Tesseract OCR pre-installed
+├── docker-compose.yml    # API + Streamlit multi-container compose
+├── pyproject.toml        # Build configuration and dependency specification
+├── requirements.txt      # Pinned requirements
+└── README.md             # Public portfolio overview & interview guide
+
+
+--------------------------------------------------------------------------------
+6. HOW TO RUN THE PROJECT
+--------------------------------------------------------------------------------
+
+1. Environment Configuration:
+   Create a `.env` file from `.env.example`:
+     LLM_PROVIDER=gemini       # or openai, anthropic
+     GOOGLE_API_KEY=your_key   # or OPENAI_API_KEY, ANTHROPIC_API_KEY
+     LLM_MODEL=gemini-3.8-flash
+
+2. Run Automated Tests:
+   python -m pytest tests/ -v
+   (All 72 tests run locally in ~1.5s with zero external API calls)
+
+3. Start Backend API:
+   uvicorn doclens.app.main:app --reload --port 8000
+   Open: http://localhost:8000/docs for Swagger API documentation
+
+4. Start Frontend UI:
+   streamlit run doclens/ui/app.py --server.port 8501
+   Open: http://localhost:8501
+
+5. Docker Deployment (One-Command):
+   docker-compose up --build
+
+
+--------------------------------------------------------------------------------
+7. INTERVIEW CHEAT SHEET & TALKING POINTS
+--------------------------------------------------------------------------------
+
+Q1: "Why did you build a hybrid RAG system instead of just using vector search?"
+Answer:
+"Vector search excels at qualitative, semantic matching ('What were the CEO's
+strategic priorities?'), but fails at quantitative queries ('What is the sum
+of invoices from Acme Corp?'). Embedding vectors lose structural relationships
+in tables, and LLMs hallucinate calculations when reading flat text. By extracting
+tables and structured records into a relational database and routing numerical
+questions to SQL while sending narrative questions to vector search, DocLens
+delivers 100% numerical precision with audit-ready SQL citations."
+
+Q2: "How did you prevent SQL injection from LLM-generated queries?"
+Answer:
+"We implemented a 5-layer defense-in-depth model in `doclens/agent/guardrails.py`.
+First, we block semicolons to stop multi-statement piggybacking. Second, we have
+a strict keyword blocklist blocking DML/DDL operations (`INSERT`, `DROP`, `UPDATE`,
+etc.). Third, we parse the query using `sqlglot` to verify the AST is strictly
+a single `Select` expression. Fourth, we programmatically inject a `LIMIT 100`
+clause into the AST to prevent data exfiltration. Finally, we execute the query
+with a 5-second hard timeout in a worker thread to prevent DOS attacks."
+
+Q3: "How do you handle PDF diversity (digital vs scanned)?"
+Answer:
+"We designed a two-stage classifier. In `classifier.py`, PyMuPDF checks character
+density. If text length >= 50 characters, it follows the digital pipeline using
+PyMuPDF for text and `pdfplumber` for table extraction. If character density is low,
+it routes to Tesseract OCR at 300 DPI. If Tesseract's average word confidence falls
+below 60%, the system automatically activates a multimodal vision LLM fallback to
+transcribe the page and extract chart data."
+
+Q4: "How does the agent know which tool to choose?"
+Answer:
+"We use a LangGraph Plan-Execute-Synthesise architecture. In the Plan node, the LLM
+receives the user's question alongside the relational schema definition and tool
+descriptions. The LLM outputs a structured JSON decision designating the tool
+(`sql`, `vector`, `calc`, or `none`) and the prepared query. If SQL execution
+fails, a feedback edge loops back to the planner with the database error, allowing
+up to 3 automated query corrections before graceful degradation."
+
+Q5: "Why did you use Pydantic validation over raw JSON parsing?"
+Answer:
+"LLMs are probabilistic, but enterprise pipelines require deterministic schemas.
+With Pydantic v2, we enforce types, ranges, and structures. More importantly, we
+built an accounting validation layer on top: we verify that `qty * price == amount`,
+that line items sum up to `subtotal`, and that `subtotal + tax == total_amount`.
+Any discrepancy is recorded as a `ValidationFlag` in SQLite rather than silently
+poisoning the downstream database."
+
+================================================================================
+                    END OF DOCLENS RAG DOCUMENTATION
+================================================================================

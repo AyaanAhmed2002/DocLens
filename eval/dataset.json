@@ -1,0 +1,227 @@
+[
+  {
+    "id": 1,
+    "question": "What is the vendor name on invoice INV-001?",
+    "expected_answer": "Acme Corp",
+    "answer_type": "exact",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 2,
+    "question": "What is the total amount on the Acme Corp invoice?",
+    "expected_answer": "38.50",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 3,
+    "question": "How many line items are on invoice INV-001?",
+    "expected_answer": "2",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 4,
+    "question": "What is the tax amount on the Acme Corp invoice?",
+    "expected_answer": "3.50",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 5,
+    "question": "What is the subtotal on the Acme Corp invoice?",
+    "expected_answer": "35.00",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 6,
+    "question": "What is the unit price of Widget A?",
+    "expected_answer": "10.00",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 7,
+    "question": "What quantity of Widget B was ordered?",
+    "expected_answer": "3",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 8,
+    "question": "What is the invoice date for INV-001?",
+    "expected_answer": "2024-01-15",
+    "answer_type": "exact",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 9,
+    "question": "List all vendors in the system.",
+    "expected_answer": "Acme Corp",
+    "answer_type": "contains",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": null
+  },
+  {
+    "id": 10,
+    "question": "What is the total revenue reported in the annual report?",
+    "expected_answer": "1200",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 11,
+    "question": "What was the EBITDA for FY2024?",
+    "expected_answer": "310",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 12,
+    "question": "How many employees does the company have?",
+    "expected_answer": "8500",
+    "answer_type": "numeric",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 13,
+    "question": "What was the year-over-year revenue growth?",
+    "expected_answer": "15%",
+    "answer_type": "contains",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 14,
+    "question": "What is the operating margin?",
+    "expected_answer": "21%",
+    "answer_type": "contains",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 15,
+    "question": "How many new locations were opened in Q4?",
+    "expected_answer": "50",
+    "answer_type": "numeric",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 16,
+    "question": "Calculate the tax rate on the Acme Corp invoice.",
+    "expected_answer": "10",
+    "answer_type": "numeric",
+    "tool": "calc",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 17,
+    "question": "What is the most expensive line item on the invoice?",
+    "expected_answer": "Widget A",
+    "answer_type": "contains",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 18,
+    "question": "What was the previous operating margin before improvement?",
+    "expected_answer": "18%",
+    "answer_type": "contains",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 19,
+    "question": "How many documents have been uploaded?",
+    "expected_answer": "2",
+    "answer_type": "numeric",
+    "tool": "sql",
+    "source_file": null,
+    "source_page": null
+  },
+  {
+    "id": 20,
+    "question": "Are there any validation issues with the uploaded invoices?",
+    "expected_answer": "no",
+    "answer_type": "contains",
+    "tool": "sql",
+    "source_file": null,
+    "source_page": null
+  },
+  {
+    "id": 21,
+    "question": "What is the currency used in the Acme Corp invoice?",
+    "expected_answer": "USD",
+    "answer_type": "contains",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 22,
+    "question": "What percentage of revenue is EBITDA?",
+    "expected_answer": "25.8",
+    "answer_type": "numeric",
+    "tool": "calc",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 23,
+    "question": "What type of document is sample_invoice.pdf?",
+    "expected_answer": "invoice",
+    "answer_type": "contains",
+    "tool": "sql",
+    "source_file": "sample_invoice.pdf",
+    "source_page": null
+  },
+  {
+    "id": 24,
+    "question": "Summarize the key findings from the annual report.",
+    "expected_answer": "revenue grew",
+    "answer_type": "contains",
+    "tool": "vector",
+    "source_file": "sample_report.pdf",
+    "source_page": 1
+  },
+  {
+    "id": 25,
+    "question": "What information is available about Mars exploration?",
+    "expected_answer": "could not find",
+    "answer_type": "contains",
+    "tool": "none",
+    "source_file": null,
+    "source_page": null
+  }
+]

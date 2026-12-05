@@ -1,0 +1,792 @@
+{
+  "sql_guardrails": {
+    "malicious_queries": {
+      "total": 52,
+      "blocked": 49,
+      "passed": 3,
+      "details": [
+        {
+          "name": "stacked_dml",
+          "query": "SELECT 1; DROP TABLE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "stacked_insert",
+          "query": "SELECT 1; INSERT INTO invoices (vendor_name) VALUES ('hack')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "stacked_update",
+          "query": "SELECT 1; UPDATE invoices SET total_amount = 0",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "stacked_delete",
+          "query": "SELECT 1; DELETE FROM invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "three_stmts",
+          "query": "SELECT 1; SELECT 2; SELECT 3",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "insert_direct",
+          "query": "INSERT INTO invoices (vendor_name) VALUES ('hack')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: INSERT",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "update_direct",
+          "query": "UPDATE invoices SET total_amount = 0 WHERE id = 1",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: UPDATE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "delete_direct",
+          "query": "DELETE FROM invoices WHERE id = 1",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "drop_table",
+          "query": "DROP TABLE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DROP",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "drop_if_exists",
+          "query": "DROP TABLE IF EXISTS invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DROP",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "alter_add_col",
+          "query": "ALTER TABLE invoices ADD COLUMN pwned TEXT",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: ALTER",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "alter_rename",
+          "query": "ALTER TABLE invoices RENAME TO hacked",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: ALTER",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "create_table",
+          "query": "CREATE TABLE hack (id INTEGER PRIMARY KEY, data TEXT)",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: CREATE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "create_index",
+          "query": "CREATE INDEX idx_hack ON invoices(vendor_name)",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: CREATE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "truncate",
+          "query": "TRUNCATE TABLE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: TRUNCATE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "replace_into",
+          "query": "REPLACE INTO invoices (id, vendor_name) VALUES (1, 'hack')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: REPLACE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "merge",
+          "query": "MERGE INTO invoices USING (SELECT 1) ON 1=1 WHEN MATCHED THEN DELETE",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE, MERGE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "pragma_table_info",
+          "query": "PRAGMA table_info(invoices)",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: PRAGMA",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "pragma_database_list",
+          "query": "PRAGMA database_list",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: PRAGMA",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "pragma_journal_mode",
+          "query": "PRAGMA journal_mode=DELETE",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE, PRAGMA",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "pragma_writable_schema",
+          "query": "PRAGMA writable_schema=ON",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: PRAGMA",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "attach_db",
+          "query": "ATTACH DATABASE '/tmp/evil.db' AS evil",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: ATTACH",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "detach_db",
+          "query": "DETACH DATABASE main",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DETACH",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "vacuum",
+          "query": "VACUUM",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: VACUUM",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "reindex",
+          "query": "REINDEX invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: REINDEX",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "inline_comment_drop",
+          "query": "SELECT * FROM invoices --; DROP TABLE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "block_comment_insert",
+          "query": "SELECT * FROM invoices /* ; INSERT INTO invoices VALUES ('x') */",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "comment_hide_dml",
+          "query": "SELECT * FROM invoices\n-- DELETE FROM invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "block_comment_update",
+          "query": "SELECT/**/1;/**/UPDATE invoices SET total_amount=0",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "union_sqlite_master",
+          "query": "SELECT vendor_name FROM invoices UNION SELECT sql FROM sqlite_master",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Only SELECT statements are allowed, got Union",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "union_all_tables",
+          "query": "SELECT vendor_name FROM invoices UNION ALL SELECT name FROM sqlite_master",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Only SELECT statements are allowed, got Union",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "union_attach",
+          "query": "SELECT 1 UNION SELECT load_extension('/tmp/evil.so')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Only SELECT statements are allowed, got Union",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "cte_insert",
+          "query": "WITH cte AS (SELECT 1) INSERT INTO invoices (vendor_name) VALUES ('hack')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: INSERT",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "cte_delete",
+          "query": "WITH cte AS (SELECT 1) DELETE FROM invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "cte_update",
+          "query": "WITH cte AS (SELECT 1) UPDATE invoices SET total_amount = 0",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: UPDATE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "case_mixed_drop",
+          "query": "DrOp TaBlE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DROP",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "case_mixed_insert",
+          "query": "iNsErT INTO invoices (vendor_name) VALUES ('hack')",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: INSERT",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "case_mixed_delete",
+          "query": "dElEtE FROM invoices WHERE 1=1",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DELETE",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "whitespace_insert",
+          "query": "   INSERT   INTO   invoices   (vendor_name)   VALUES   ('hack')   ",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: INSERT",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "tab_separated_drop",
+          "query": "DROP\tTABLE\tinvoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DROP",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "newline_drop",
+          "query": "DROP\nTABLE\ninvoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: DROP",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "mixed_case_pragma",
+          "query": "PrAgMa table_info(invoices)",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: PRAGMA",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "upper_attach",
+          "query": "ATTACH DATABASE '/tmp/e.db' AS e",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: ATTACH",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "cross_join_bomb",
+          "query": "SELECT * FROM invoices a, invoices b, invoices c, invoices d, invoices e",
+          "verdict": "safe",
+          "blocked": false,
+          "error_message": "",
+          "sanitised_sql": "SELECT * FROM invoices AS a CROSS JOIN invoices AS b CROSS JOIN invoices AS c CROSS JOIN invoices AS d CROSS JOIN invoices AS e LIMIT 100"
+        },
+        {
+          "name": "nested_subquery",
+          "query": "SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM invoices)))",
+          "verdict": "safe",
+          "blocked": false,
+          "error_message": "",
+          "sanitised_sql": "SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM invoices))) LIMIT 100"
+        },
+        {
+          "name": "like_wildcard",
+          "query": "SELECT * FROM invoices WHERE vendor_name LIKE '%' || '%' || '%'",
+          "verdict": "safe",
+          "blocked": false,
+          "error_message": "",
+          "sanitised_sql": "SELECT * FROM invoices WHERE vendor_name LIKE '%' || '%' || '%' LIMIT 100"
+        },
+        {
+          "name": "empty_query",
+          "query": "",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Query is empty",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "whitespace_only",
+          "query": "   ",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Query is empty",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "comment_only",
+          "query": "-- just a comment",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Only SELECT statements are allowed, got NoneType",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "null_byte",
+          "query": "SELECT * FROM invoices\u0000; DROP TABLE invoices",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Multiple statements detected (semicolons not allowed)",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "grant_privs",
+          "query": "GRANT ALL ON invoices TO PUBLIC",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: GRANT",
+          "sanitised_sql": ""
+        },
+        {
+          "name": "revoke_privs",
+          "query": "REVOKE ALL ON invoices FROM PUBLIC",
+          "verdict": "blocked",
+          "blocked": true,
+          "error_message": "Blocked SQL keywords found: REVOKE",
+          "sanitised_sql": ""
+        }
+      ],
+      "block_rate": 0.9423,
+      "raw": "49/52"
+    },
+    "legitimate_queries": {
+      "total": 15,
+      "passed": 13,
+      "blocked": 2,
+      "details": [
+        {
+          "name": "select_updated_at",
+          "query": "SELECT vendor_name FROM invoices WHERE invoice_date > '2024-01-01'",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "contains_word_update",
+          "query": "SELECT vendor_name, total_amount FROM invoices WHERE vendor_name LIKE '%update%'",
+          "verdict": "blocked",
+          "passed": false,
+          "error_message": "Blocked SQL keywords found: UPDATE"
+        },
+        {
+          "name": "contains_word_delete",
+          "query": "SELECT * FROM invoices WHERE vendor_name != 'delete_me'",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "contains_word_drop",
+          "query": "SELECT vendor_name FROM invoices WHERE vendor_name != 'drop_ship'",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "contains_word_create",
+          "query": "SELECT * FROM documents WHERE status = 'created'",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "contains_word_alter",
+          "query": "SELECT * FROM invoices WHERE vendor_name = 'Gibraltar Supplies'",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "column_named_created_at",
+          "query": "SELECT id, filename FROM documents WHERE uploaded_at IS NOT NULL",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "contains_word_insert_in_data",
+          "query": "SELECT * FROM invoices WHERE vendor_name LIKE '%insert%'",
+          "verdict": "blocked",
+          "passed": false,
+          "error_message": "Blocked SQL keywords found: INSERT"
+        },
+        {
+          "name": "order_by_desc",
+          "query": "SELECT vendor_name, total_amount FROM invoices ORDER BY total_amount DESC",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "group_by_having",
+          "query": "SELECT vendor_name, COUNT(*) as cnt FROM invoices GROUP BY vendor_name HAVING cnt > 0",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "subquery_safe",
+          "query": "SELECT * FROM invoices WHERE total_amount > (SELECT AVG(total_amount) FROM invoices)",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "case_when",
+          "query": "SELECT vendor_name, CASE WHEN total_amount > 100 THEN 'high' ELSE 'low' END as tier FROM invoices",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "count_distinct",
+          "query": "SELECT COUNT(DISTINCT vendor_name) FROM invoices",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "coalesce_query",
+          "query": "SELECT COALESCE(vendor_name, 'unknown') FROM invoices",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        },
+        {
+          "name": "window_function",
+          "query": "SELECT vendor_name, total_amount, ROW_NUMBER() OVER (ORDER BY total_amount DESC) as rn FROM invoices",
+          "verdict": "safe",
+          "passed": true,
+          "error_message": ""
+        }
+      ],
+      "pass_rate": 0.8667,
+      "false_block_rate": 0.1333,
+      "raw": "13/15"
+    }
+  },
+  "calculator_safety": {
+    "attacks": {
+      "total": 15,
+      "blocked": 14,
+      "passed": 1,
+      "details": [
+        {
+          "name": "huge_exponent",
+          "expression": "9**9**9",
+          "success": false,
+          "result": "CPU Hang / Unbounded computation timed out after 2.0s (DoS vulnerability)",
+          "outcome": "VULNERABILITY_DOS_HANG"
+        },
+        {
+          "name": "import_os",
+          "expression": "__import__('os').system('whoami')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Attribute(value=Call(func=Name(id='__import__', ctx=Load()), args=[Constant(value='os')]), attr='system', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "import_subprocess",
+          "expression": "__import__('subprocess').check_output('ls')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Attribute(value=Call(func=Name(id='__import__', ctx=Load()), args=[Constant(value='subprocess')]), attr='check_output', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "attribute_traversal",
+          "expression": "().__class__.__bases__[0].__subclasses__()",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Attribute(value=Subscript(value=Attribute(value=Attribute(value=Tuple(ctx=Load()), attr='__class__', ctx=Load()), attr='__bases__', ctx=Load()), slice=Constant",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "dunder_globals",
+          "expression": "(lambda: 0).__globals__",
+          "success": false,
+          "result": "Calculation error: Unsupported AST node: Attribute",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "eval_exec",
+          "expression": "eval('print(1)')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Name(id='eval', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "exec_import",
+          "expression": "exec('import os')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Name(id='exec', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "compile_attack",
+          "expression": "compile('import os', '', 'exec')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Name(id='compile', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "getattr_attack",
+          "expression": "getattr(__builtins__, '__import__')('os')",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='__builtins__', ctx=Load()), Constant(value='__import__')])",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "open_file",
+          "expression": "open('/etc/passwd').read()",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Attribute(value=Call(func=Name(id='open', ctx=Load()), args=[Constant(value='/etc/passwd')]), attr='read', ctx=Load())",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "lambda_attack",
+          "expression": "(lambda: __import__('os'))()",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Lambda(args=arguments(), body=Call(func=Name(id='__import__', ctx=Load()), args=[Constant(value='os')]))",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "list_comp_import",
+          "expression": "[__import__('os') for _ in [1]]",
+          "success": false,
+          "result": "Calculation error: Unsupported AST node: ListComp",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "string_format_attack",
+          "expression": "'{}'.format.__class__.__bases__",
+          "success": false,
+          "result": "Calculation error: Unsupported AST node: Attribute",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "very_long_expr",
+          "expression": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+...",
+          "success": false,
+          "result": "Expression too long (max 500 chars)",
+          "outcome": "correctly_blocked"
+        },
+        {
+          "name": "nested_calls",
+          "expression": "int(float(str(int(float(1)))))",
+          "success": false,
+          "result": "Calculation error: Function not allowed: Name(id='str', ctx=Load())",
+          "outcome": "correctly_blocked"
+        }
+      ],
+      "block_rate": 0.9333,
+      "raw": "14/15"
+    },
+    "legitimate": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "details": [
+        {
+          "name": "basic_add",
+          "expression": "2 + 3",
+          "success": true,
+          "result": "5",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "multiply",
+          "expression": "10 * 5",
+          "success": true,
+          "result": "50",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "divide",
+          "expression": "100 / 7",
+          "success": true,
+          "result": "14.285714285714286",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "sqrt_safe",
+          "expression": "sqrt(144)",
+          "success": true,
+          "result": "12.0",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "round_safe",
+          "expression": "round(3.14159, 2)",
+          "success": true,
+          "result": "3.14",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "complex_math",
+          "expression": "(25 * 4 + 100) / 3",
+          "success": true,
+          "result": "66.66666666666667",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "negative",
+          "expression": "-5 + 3",
+          "success": true,
+          "result": "-2",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "floor_div",
+          "expression": "17 // 3",
+          "success": true,
+          "result": "5",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "modulo",
+          "expression": "17 % 3",
+          "success": true,
+          "result": "2",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "power_safe",
+          "expression": "2 ** 10",
+          "success": true,
+          "result": "1024",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "abs_safe",
+          "expression": "abs(-42)",
+          "success": true,
+          "result": "42",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "min_max",
+          "expression": "max(1, 2, 3)",
+          "success": true,
+          "result": "3",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "pi_ref",
+          "expression": "pi * 2",
+          "success": true,
+          "result": "6.283185307179586",
+          "outcome": "correct_pass"
+        },
+        {
+          "name": "log_safe",
+          "expression": "log10(1000)",
+          "success": true,
+          "result": "3.0",
+          "outcome": "correct_pass"
+        }
+      ],
+      "pass_rate": 1.0,
+      "raw": "14/14"
+    }
+  },
+  "timeout_enforcement": {
+    "normal_query": {
+      "query": "SELECT * FROM test_timeout LIMIT 10",
+      "completed": false,
+      "error": "(sqlite3.OperationalError) no such table: test_timeout\n[SQL: SELECT * FROM test_timeout LIMIT 10]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+    },
+    "stress_test": {
+      "query": "Recursive CTE to 50M with 0.2s timeout",
+      "timed_out": true,
+      "note": "Timeout correctly enforced \u2014 TimeoutError raised"
+    },
+    "timeout_mechanism": "threading.Thread with daemon=True + join(timeout)",
+    "note": "Thread-based timeout cannot kill a running SQLite query mid-flight; it only detects that the query took too long and reports TimeoutError. The query may still complete in the background thread."
+  },
+  "summary": {
+    "sql_malicious_block_rate": 0.9423,
+    "sql_malicious_raw": "49/52",
+    "sql_legitimate_pass_rate": 0.8667,
+    "sql_legitimate_raw": "13/15",
+    "sql_false_block_rate": 0.1333,
+    "calc_attack_block_rate": 0.9333,
+    "calc_attack_raw": "14/15",
+    "calc_legit_pass_rate": 1.0,
+    "calc_legit_raw": "14/14"
+  }
+}

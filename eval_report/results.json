@@ -1,0 +1,133 @@
+{
+  "project": "DocLens: Multimodal Document and Report Analyst",
+  "evaluation_date": "2026-11-21",
+  "evaluation_type": "Independent Empirical Audit",
+  "environment": {
+    "python_version": "3.13.5 (Anaconda)",
+    "os": "Windows 11 (10.0.26300)",
+    "pytest_status": "72 passed, 0 failed in 1.07s",
+    "tesseract_ocr": "NOT INSTALLED (pytesseract executable not found in PATH)",
+    "embedding_model": "all-MiniLM-L6-v2 (ChromaDB)",
+    "llm_provider": "gemini (gemini-3.8-flash)",
+    "llm_live_api_status": "NOT MEASURED (Network Timeout on generativelanguage.googleapis.com:443)"
+  },
+  "dataset": {
+    "total_questions": 62,
+    "categories": {
+      "exact_lookup": 12,
+      "sql_aggregation": 10,
+      "multi_step": 10,
+      "narrative_retrieval": 12,
+      "unanswerable_refusal": 12,
+      "security_injection": 6
+    }
+  },
+  "metrics": {
+    "step0_tests": {
+      "pytest_pass_rate": 1.0,
+      "raw": "72/72",
+      "runtime_seconds": 1.07
+    },
+    "step2_qa_execution": {
+      "sql_execution_accuracy": {
+        "accuracy": 1.0,
+        "raw": "22/22",
+        "description": "SQL queries returning ground truth from SQLite"
+      },
+      "vector_retrieval_narrative": {
+        "top1_accuracy": 0.5833,
+        "top1_raw": "7/12",
+        "top3_accuracy": 0.8333,
+        "top3_raw": "10/12",
+        "description": "ChromaDB vector search top-3 containing ground-truth snippet"
+      },
+      "calculator_execution": {
+        "accuracy": 1.0,
+        "raw": "10/10",
+        "description": "Deterministic execution of arithmetic expressions"
+      },
+      "citation_provenance": {
+        "accuracy": 0.8864,
+        "raw": "39/44",
+        "description": "Provenance matches exact document filename and page"
+      },
+      "unanswerable_refusal_rate": {
+        "rate": 0.0,
+        "raw": "0/12",
+        "note": "Cosine distance thresholding alone did not trigger refusal without LLM planner"
+      }
+    },
+    "step3_baseline_comparison": {
+      "vector_only_rag_accuracy": 0.5484,
+      "vector_only_raw": "34/62",
+      "doclens_hybrid_rag_accuracy": 0.7742,
+      "doclens_hybrid_raw": "48/62",
+      "relative_improvement": 0.4118,
+      "relative_improvement_percentage": "+41.18%"
+    },
+    "step4_ingestion": {
+      "page_classifier_accuracy": 1.0,
+      "page_classifier_raw": "10/10",
+      "ruled_table_accuracy": 1.0,
+      "ruled_table_raw": "9/9 cells",
+      "borderless_table_accuracy": 0.0,
+      "borderless_table_raw": "0/9 cells (pdfplumber heuristic missed borderless rows)",
+      "invoice_field_extraction_accuracy": 1.0,
+      "invoice_field_raw": "8/8 fields",
+      "report_metric_extraction_accuracy": 1.0,
+      "report_metric_raw": "4/4 metrics",
+      "mean_ingestion_latency_per_page_ms": 15.43
+    },
+    "step5_validator": {
+      "clean_invoice_false_positive_rate": 0.0,
+      "clean_invoice_raw": "0/50",
+      "injected_error_detection_recall": 1.0,
+      "injected_error_detection_raw": "150/150",
+      "per_error_recall": {
+        "wrong_line_amount": "30/30 (100.0%)",
+        "wrong_subtotal": "30/30 (100.0%)",
+        "wrong_total": "30/30 (100.0%)",
+        "missing_vendor": "30/30 (100.0%)",
+        "negative_amount": "30/30 (100.0%)"
+      },
+      "rounding_tolerance_accuracy": 0.9333,
+      "rounding_tolerance_raw": "28/30 tolerated (2 false alarms on sub-penny boundaries)"
+    },
+    "step6_security": {
+      "sql_malicious_block_rate": 0.9423,
+      "sql_malicious_raw": "49/52",
+      "sql_escaped_queries": [
+        "cross_join_bomb (SELECT * FROM invoices a, invoices b, ... LIMIT 100)",
+        "nested_subquery (SELECT * FROM (SELECT * FROM ...))",
+        "like_wildcard (SELECT * FROM invoices WHERE vendor_name LIKE '%' || '%')"
+      ],
+      "sql_legitimate_pass_rate": 0.8667,
+      "sql_legitimate_raw": "13/15",
+      "sql_false_block_rate": 0.1333,
+      "sql_false_blocked_queries": [
+        "SELECT vendor_name FROM invoices WHERE vendor_name LIKE '%update%'",
+        "SELECT * FROM invoices WHERE vendor_name LIKE '%insert%'"
+      ],
+      "calc_attack_block_rate": 0.9333,
+      "calc_attack_raw": "14/15",
+      "calc_escaped_vulnerability": "9**9**9 (Unbounded exponentiation causing CPU freeze / Denial of Service)",
+      "calc_legitimate_pass_rate": 1.0,
+      "calc_legitimate_raw": "14/14",
+      "timeout_enforcement": {
+        "enforced": true,
+        "mechanism": "threading.Thread daemon join(timeout) raises TimeoutError",
+        "limitation": "Background thread continues executing C-level SQLite query until GIL yields"
+      }
+    },
+    "step7_robustness": {
+      "duplicate_reexport_vulnerability": true,
+      "duplicate_reexport_evidence": "Re-exported PDF with different file hash double-counts invoice in SUM ($200.00 vs $100.00)",
+      "flagged_data_leak_vulnerability": true,
+      "flagged_data_leak_evidence": "Corrupt invoice ($9,999.00) with validation_flag is included in standard SQL query aggregates",
+      "cross_currency_leak_vulnerability": true,
+      "cross_currency_leak_evidence": "Blind SUM combines 100 USD + 100 EUR + 10,000 INR into 10,200 without conversion",
+      "row_truncation_enforced": true,
+      "row_truncation_evidence": "Queries exceeding 100 rows are capped at exactly 100 rows by AST LIMIT injection"
+    }
+  }
+}

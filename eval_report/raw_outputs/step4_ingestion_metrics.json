@@ -1,0 +1,177 @@
+{
+  "page_classifier": {
+    "total_pages": 10,
+    "correct": 10,
+    "accuracy": 1.0,
+    "raw_accuracy": "10/10",
+    "digital_precision": 1.0,
+    "digital_recall": 1.0,
+    "details": [
+      {
+        "page_number": 1,
+        "expected": "digital",
+        "actual": "digital",
+        "confidence": 0.525,
+        "correct": true
+      },
+      {
+        "page_number": 2,
+        "expected": "digital",
+        "actual": "digital",
+        "confidence": 0.525,
+        "correct": true
+      },
+      {
+        "page_number": 3,
+        "expected": "digital",
+        "actual": "digital",
+        "confidence": 0.525,
+        "correct": true
+      },
+      {
+        "page_number": 4,
+        "expected": "digital",
+        "actual": "digital",
+        "confidence": 0.525,
+        "correct": true
+      },
+      {
+        "page_number": 5,
+        "expected": "digital",
+        "actual": "digital",
+        "confidence": 0.525,
+        "correct": true
+      },
+      {
+        "page_number": 6,
+        "expected": "scanned",
+        "actual": "scanned",
+        "confidence": 0.9,
+        "correct": true
+      },
+      {
+        "page_number": 7,
+        "expected": "scanned",
+        "actual": "scanned",
+        "confidence": 0.9,
+        "correct": true
+      },
+      {
+        "page_number": 8,
+        "expected": "scanned",
+        "actual": "scanned",
+        "confidence": 0.9,
+        "correct": true
+      },
+      {
+        "page_number": 9,
+        "expected": "scanned",
+        "actual": "scanned",
+        "confidence": 0.9,
+        "correct": true
+      },
+      {
+        "page_number": 10,
+        "expected": "scanned",
+        "actual": "scanned",
+        "confidence": 0.9,
+        "correct": true
+      }
+    ]
+  },
+  "table_extraction": {
+    "ruled_table": {
+      "detected": true,
+      "cell_matches": 9,
+      "total_cells": 9,
+      "accuracy": 1.0,
+      "raw": "9/9"
+    },
+    "borderless_table": {
+      "detected": false,
+      "cell_matches": 0,
+      "total_cells": 9,
+      "accuracy": 0.0,
+      "raw": "0/9",
+      "note": "pdfplumber uses line-intersection heuristics; pure borderless tables require explicit table_settings (vertical_strategy='text') or LLM-assisted vision extraction."
+    }
+  },
+  "structured_extraction": {
+    "invoice_extraction": {
+      "total_fields": 8,
+      "matching_fields": 8,
+      "field_accuracy": 1.0,
+      "raw": "8/8",
+      "expected": {
+        "vendor_name": "Acme Corp",
+        "invoice_number": "INV-001",
+        "invoice_date": "2024-01-15",
+        "subtotal": 35.0,
+        "tax_amount": 3.5,
+        "total_amount": 38.5,
+        "currency": "USD",
+        "line_items_count": 2
+      },
+      "actual": {
+        "vendor_name": "Acme Corp",
+        "invoice_number": "INV-001",
+        "invoice_date": "2024-01-15",
+        "subtotal": 35.0,
+        "tax_amount": 3.5,
+        "total_amount": 38.5,
+        "currency": "USD",
+        "line_items_count": 2
+      }
+    },
+    "report_metric_extraction": {
+      "total_metrics": 4,
+      "matching_metrics": 4,
+      "metric_accuracy": 1.0,
+      "raw": "4/4",
+      "expected": {
+        "Revenue": 1200.0,
+        "EBITDA": 310.0,
+        "Operating Margin": 21.0,
+        "Headcount": 8500.0
+      },
+      "actual": {
+        "Revenue": 1200.0,
+        "EBITDA": 310.0,
+        "Operating Margin": 21.0,
+        "Headcount": 8500.0
+      }
+    }
+  },
+  "latency": {
+    "document_latencies": [
+      {
+        "file": "sample_invoice.pdf",
+        "pages": 1,
+        "text_extraction_ms": 0.84,
+        "table_extraction_ms": 7.62,
+        "total_ms": 8.46
+      },
+      {
+        "file": "sample_report.pdf",
+        "pages": 1,
+        "text_extraction_ms": 1.19,
+        "table_extraction_ms": 21.21,
+        "total_ms": 22.4
+      }
+    ],
+    "mean_latency_per_page_ms": 15.43
+  },
+  "summary": {
+    "page_classifier_accuracy": 1.0,
+    "page_classifier_raw": "10/10",
+    "ruled_table_accuracy": 1.0,
+    "ruled_table_raw": "9/9",
+    "borderless_table_accuracy": 0.0,
+    "borderless_table_raw": "0/9",
+    "invoice_field_accuracy": 1.0,
+    "invoice_field_raw": "8/8",
+    "report_metric_accuracy": 1.0,
+    "report_metric_raw": "4/4",
+    "mean_ingestion_latency_per_page_ms": 15.43
+  }
+}

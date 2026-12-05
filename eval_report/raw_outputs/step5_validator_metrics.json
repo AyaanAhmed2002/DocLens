@@ -1,0 +1,1271 @@
+{
+  "config": {
+    "n_clean_invoices": 50,
+    "n_per_error_type": 30,
+    "tolerance": 0.01
+  },
+  "false_positive_test": {
+    "total_clean": 50,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "details": []
+  },
+  "error_detection": {
+    "wrong_line_amount": {
+      "total_tested": 30,
+      "detected": 30,
+      "missed": 0,
+      "recall": 1.0,
+      "raw": "30/30"
+    },
+    "wrong_subtotal": {
+      "total_tested": 30,
+      "detected": 30,
+      "missed": 0,
+      "recall": 1.0,
+      "raw": "30/30"
+    },
+    "wrong_total": {
+      "total_tested": 30,
+      "detected": 30,
+      "missed": 0,
+      "recall": 1.0,
+      "raw": "30/30"
+    },
+    "missing_vendor": {
+      "total_tested": 30,
+      "detected": 30,
+      "missed": 0,
+      "recall": 1.0,
+      "raw": "30/30"
+    },
+    "negative_amount": {
+      "total_tested": 30,
+      "detected": 30,
+      "missed": 0,
+      "recall": 1.0,
+      "raw": "30/30"
+    },
+    "rounding_only": {
+      "description": "Rounding differences within tolerance should NOT be flagged",
+      "total_tested": 30,
+      "correctly_tolerated": 28,
+      "false_alarms": 2,
+      "tolerance_accuracy": 0.9333
+    }
+  },
+  "per_case_details": [
+    {
+      "invoice": "INV-1000",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Sensor Module): qty(9.0) \u00d7 price(25.5) = 229.50, but amount is 234.50"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Fan Module): qty(2.0) \u00d7 price(9.0) = 18.00, but amount is 23.00"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 2 (Sensor Module): qty(3.0) \u00d7 price(25.5) = 76.50, but amount is 81.50"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 5 (Widget B): qty(8.0) \u00d7 price(5.0) = 40.00, but amount is 45.00"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Motor Unit): qty(9.0) \u00d7 price(67.0) = 603.00, but amount is 608.00"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (LED Panel): qty(10.0) \u00d7 price(12.5) = 125.00, but amount is 130.00"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Bracket Kit): qty(1.0) \u00d7 price(3.25) = 3.25, but amount is 8.25"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Sensor Module): qty(5.0) \u00d7 price(25.5) = 127.50, but amount is 132.50"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Fan Module): qty(10.0) \u00d7 price(9.0) = 90.00, but amount is 95.00"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Widget B): qty(9.0) \u00d7 price(5.0) = 45.00, but amount is 50.00"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 4 (Sensor Module): qty(7.0) \u00d7 price(25.5) = 178.50, but amount is 183.50"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (LED Panel): qty(3.0) \u00d7 price(12.5) = 37.50, but amount is 42.50"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (LED Panel): qty(4.0) \u00d7 price(12.5) = 50.00, but amount is 55.00"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Widget A): qty(7.0) \u00d7 price(10.0) = 70.00, but amount is 75.00"
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (PCB Board): qty(1.0) \u00d7 price(15.0) = 15.00, but amount is 20.00"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Control Board): qty(5.0) \u00d7 price(29.99) = 149.95, but amount is 154.95"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Power Supply): qty(8.0) \u00d7 price(42.0) = 336.00, but amount is 341.00"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 4 (PCB Board): qty(1.0) \u00d7 price(15.0) = 15.00, but amount is 20.00"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 4 (Connector Set): qty(3.0) \u00d7 price(4.8) = 14.40, but amount is 19.40"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Motor Unit): qty(4.0) \u00d7 price(67.0) = 268.00, but amount is 273.00"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Heat Sink): qty(7.0) \u00d7 price(6.0) = 42.00, but amount is 47.00"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 4 (Control Board): qty(7.0) \u00d7 price(29.99) = 209.93, but amount is 214.93"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Motor Unit): qty(2.0) \u00d7 price(67.0) = 134.00, but amount is 139.00"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 2 (PCB Board): qty(1.0) \u00d7 price(15.0) = 15.00, but amount is 20.00"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Fan Module): qty(7.0) \u00d7 price(9.0) = 63.00, but amount is 68.00"
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Cable Assembly): qty(6.0) \u00d7 price(8.75) = 52.50, but amount is 57.50"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 4 (Bracket Kit): qty(9.0) \u00d7 price(3.25) = 29.25, but amount is 34.25"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 1 (Motor Unit): qty(8.0) \u00d7 price(67.0) = 536.00, but amount is 541.00"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 2 (Heat Sink): qty(4.0) \u00d7 price(6.0) = 24.00, but amount is 29.00"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "wrong_line_amount",
+      "outcome": "detected",
+      "flag_type": "line_item_mismatch",
+      "message": "Line 3 (Motor Unit): qty(9.0) \u00d7 price(67.0) = 603.00, but amount is 608.00"
+    },
+    {
+      "invoice": "INV-1000",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 382.00, but stated subtotal is 392.00"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 18.00, but stated subtotal is 28.00"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 583.48, but stated subtotal is 593.48"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 222.00, but stated subtotal is 232.00"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 603.00, but stated subtotal is 613.00"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 515.00, but stated subtotal is 525.00"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 3.25, but stated subtotal is 13.25"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 127.50, but stated subtotal is 137.50"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 180.00, but stated subtotal is 190.00"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 45.00, but stated subtotal is 55.00"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 473.50, but stated subtotal is 483.50"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 149.50, but stated subtotal is 159.50"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 79.99, but stated subtotal is 89.99"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 393.30, but stated subtotal is 403.30"
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 15.00, but stated subtotal is 25.00"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 723.95, but stated subtotal is 733.95"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 845.00, but stated subtotal is 855.00"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 262.00, but stated subtotal is 272.00"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 248.40, but stated subtotal is 258.40"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 320.50, but stated subtotal is 330.50"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 42.00, but stated subtotal is 52.00"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 899.39, but stated subtotal is 909.39"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 309.80, but stated subtotal is 319.80"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 456.00, but stated subtotal is 466.00"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 63.00, but stated subtotal is 73.00"
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 52.50, but stated subtotal is 62.50"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 242.25, but stated subtotal is 252.25"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 536.00, but stated subtotal is 546.00"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 593.50, but stated subtotal is 603.50"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "wrong_subtotal",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "Line items sum to 847.20, but stated subtotal is 857.20"
+    },
+    {
+      "invoice": "INV-1000",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(382.00) + tax(0.00) = 382.00, but total is 389.50"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(18.00) + tax(0.90) = 18.90, but total is 26.40"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(583.48) + tax(58.35) = 641.83, but total is 649.33"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(222.00) + tax(17.76) = 239.76, but total is 247.26"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(603.00) + tax(108.54) = 711.54, but total is 719.04"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(515.00) + tax(92.70) = 607.70, but total is 615.20"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(3.25) + tax(0.16) = 3.41, but total is 10.91"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(127.50) + tax(22.95) = 150.45, but total is 157.95"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(180.00) + tax(14.40) = 194.40, but total is 201.90"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(45.00) + tax(4.50) = 49.50, but total is 57.00"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(473.50) + tax(23.68) = 497.18, but total is 504.68"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(149.50) + tax(0.00) = 149.50, but total is 157.00"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(79.99) + tax(4.00) = 83.99, but total is 91.49"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(393.30) + tax(31.46) = 424.76, but total is 432.26"
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(15.00) + tax(0.75) = 15.75, but total is 23.25"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(723.95) + tax(72.40) = 796.35, but total is 803.85"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(845.00) + tax(152.10) = 997.10, but total is 1004.60"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(262.00) + tax(13.10) = 275.10, but total is 282.60"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(248.40) + tax(0.00) = 248.40, but total is 255.90"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(320.50) + tax(16.03) = 336.53, but total is 344.03"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(42.00) + tax(4.20) = 46.20, but total is 53.70"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(899.39) + tax(44.97) = 944.36, but total is 951.86"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(309.80) + tax(55.76) = 365.56, but total is 373.06"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(456.00) + tax(45.60) = 501.60, but total is 509.10"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(63.00) + tax(6.30) = 69.30, but total is 76.80"
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(52.50) + tax(0.00) = 52.50, but total is 60.00"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(242.25) + tax(19.38) = 261.63, but total is 269.13"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(536.00) + tax(0.00) = 536.00, but total is 543.50"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(593.50) + tax(59.35) = 652.85, but total is 660.35"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "wrong_total",
+      "outcome": "detected",
+      "flag_type": "sum_mismatch",
+      "message": "subtotal(847.20) + tax(152.50) = 999.70, but total is 1007.20"
+    },
+    {
+      "invoice": "INV-1000",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "missing_vendor",
+      "outcome": "detected",
+      "flag_type": "missing_field",
+      "message": "Vendor name is missing"
+    },
+    {
+      "invoice": "INV-1000",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -75.0"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -18.0"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 2 has negative amount: -76.5"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -22.75"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -603.0"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 4 has negative amount: -4.5"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -3.25"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -127.5"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 2 has negative amount: -30.0"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -45.0"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 4 has negative amount: -178.5"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -100.0"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 2 has negative amount: -29.99"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -14.4"
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -15.0"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -149.95"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 4 has negative amount: -80.0"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -25.0"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 4 has negative amount: -14.4"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -268.0"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -42.0"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -469.0"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -84.0"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 2 has negative amount: -15.0"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -63.0"
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -52.5"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -63.0"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 1 has negative amount: -536.0"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 5 has negative amount: -36.0"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "negative_amount",
+      "outcome": "detected",
+      "flag_type": "negative_value",
+      "message": "Line 3 has negative amount: -603.0"
+    },
+    {
+      "invoice": "INV-1000",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1001",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1002",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1003",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1004",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1005",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1006",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1007",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1008",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1009",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1010",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1011",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1012",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1013",
+      "injected": "rounding_only",
+      "outcome": "false_alarm",
+      "flags": [
+        "Line items sum to 393.30, but stated subtotal is 393.31"
+      ]
+    },
+    {
+      "invoice": "INV-1014",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1015",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1016",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1017",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1018",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1019",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1020",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1021",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1022",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1023",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1024",
+      "injected": "rounding_only",
+      "outcome": "false_alarm",
+      "flags": [
+        "subtotal(63.01) + tax(6.30) = 69.31, but total is 69.30"
+      ]
+    },
+    {
+      "invoice": "INV-1025",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1026",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1027",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1028",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    },
+    {
+      "invoice": "INV-1029",
+      "injected": "rounding_only",
+      "outcome": "correctly_tolerated"
+    }
+  ],
+  "summary": {
+    "overall_error_detection_recall": 1.0,
+    "overall_raw": "150/150",
+    "false_positive_rate_on_clean": 0.0,
+    "rounding_tolerance_accuracy": 0.9333
+  }
+}

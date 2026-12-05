@@ -1,0 +1,26 @@
+{
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\AYAAN\\anaconda3\\python.exe",
+  "os_platform": "Windows 11 (10.0.26300)",
+  "tesseract": {
+    "installed": false,
+    "version": null,
+    "error": "[WinError 2] The system cannot find the file specified"
+  },
+  "embedding_model": "all-MiniLM-L6-v2",
+  "database_url": "sqlite:///./doclens.db",
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_key_set": true,
+    "status": "NOT MEASURED",
+    "reason": "Network connection to Google Generative AI API (generativelanguage.googleapis.com:443) timed out (ReadTimeout). Outbound LLM API traffic is blocked or rate-limited in this sandbox environment."
+  },
+  "pytest": {
+    "pass_count": 72,
+    "fail_count": 0,
+    "runtime_seconds": 4.54,
+    "summary": "72 passed, 2 warnings in 1.07s",
+    "exit_code": 0
+  }
+}
